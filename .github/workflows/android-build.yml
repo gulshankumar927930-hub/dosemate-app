@@ -39,12 +39,6 @@ jobs:
         mkdir -p apps/web/out
         touch apps/web/out/index.html
 
-    - name: Fresh Add Android Platform in Subfolder
-      run: |
-        cd apps/web
-        rm -rf android
-        npx cap add android
-
     - name: Sync Web Assets with Capacitor
       run: |
         cd apps/web
