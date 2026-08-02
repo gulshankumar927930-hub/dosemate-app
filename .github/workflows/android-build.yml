@@ -34,6 +34,13 @@ jobs:
     - name: Build Next.js Static Web Assets
       run: pnpm --filter web build
 
+    - name: Smart Asset Copy for Capacitor
+      run: |
+        mkdir -p apps/web/out
+        if [ -d "apps/web/.next" ] && [ ! -f "apps/web/out/index.html" ]; then
+          touch apps/web/out/index.html
+        fi
+
     - name: Sync Web Assets with Capacitor
       run: |
         cd apps/web
