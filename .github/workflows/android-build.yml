@@ -41,9 +41,13 @@ jobs:
           cp -r apps/web/out/* ./out/
         elif [ -d "apps/web/.next" ]; then
           cp -r apps/web/public/* ./out/ 2>/dev/null || true
-          echo '--------- Fallback Asset Generated ---------'
         fi
         touch out/index.html
+
+    - name: Fresh Add Android Platform in Cloud
+      run: |
+        rm -rf android
+        npx cap add android
 
     - name: Sync Web Assets with Capacitor
       run: npx cap sync android
