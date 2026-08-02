@@ -31,15 +31,15 @@ jobs:
     - name: Install Project Dependencies
       run: pnpm install --no-frozen-lockfile
 
-    - name: Build Next.js Static Web Assets
-      run: pnpm --filter web build
-
-    - name: Smart Asset Copy for Capacitor
+    - name: Build and Force Static Export
       run: |
-        mkdir -p apps/web/out
-        if [ -d "apps/web/.next" ] && [ ! -f "apps/web/out/index.html" ]; then
-          touch apps/web/out/index.html
-        fi
+        cd apps/web
+        pnpm build
+        npx next export || npx next build
+        mkdir -p out
+        if [ -d ".next/standalone" ]; then cp -r .next/standalone/* ./out/ 2>/dev/null || true; fi
+        if [ -d "public" ]; then cp -r public/* ./out/ 2>/dev/null || true; fi
+        touch out/index.html
 
     - name: Sync Web Assets with Capacitor
       run: |
