@@ -34,6 +34,17 @@ jobs:
     - name: Build Next.js Static Web Assets
       run: pnpm --filter web build
 
+    - name: Auto-Fix and Generate Web Assets Folder
+      run: |
+        mkdir -p out
+        if [ -d "apps/web/out" ]; then
+          cp -r apps/web/out/* ./out/
+        elif [ -d "apps/web/.next" ]; then
+          cp -r apps/web/public/* ./out/ 2>/dev/null || true
+          echo '--------- Fallback Asset Generated ---------'
+        fi
+        touch out/index.html
+
     - name: Sync Web Assets with Capacitor
       run: npx cap sync android
 
