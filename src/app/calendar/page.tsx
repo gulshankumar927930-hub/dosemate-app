@@ -111,17 +111,17 @@ export default function CalendarPage() {
         </div>
 
         {/* Days of Week Header */}
-        <div className="grid grid-cols-7 gap-1 text-center font-bold text-xs text-slate-400">
+        <div className="grid grid-cols-7 gap-0.5 sm:gap-1 text-center font-bold text-[10px] sm:text-xs text-slate-400">
           {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
             <div key={d} className="py-1">{d}</div>
           ))}
         </div>
 
         {/* Calendar Grid */}
-        <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
+        <div className="grid grid-cols-7 gap-0.5 sm:gap-1.5">
           {/* Empty padding slots before first day */}
           {Array.from({ length: startingDayOfWeek }).map((_, i) => (
-            <div key={`empty-${i}`} className="h-10 sm:h-12 rounded-xl bg-transparent" />
+            <div key={`empty-${i}`} className="h-9 sm:h-12 rounded-xl bg-transparent min-w-0" />
           ))}
 
           {/* Days */}
@@ -140,7 +140,7 @@ export default function CalendarPage() {
               <button
                 key={dayNum}
                 onClick={() => setSelectedDateStr(dateStr)}
-                className={`h-10 sm:h-12 rounded-xl flex flex-col items-center justify-between p-1 border transition-all ${
+                className={`h-9 sm:h-12 rounded-xl flex flex-col items-center justify-between p-0.5 sm:p-1 border min-w-0 transition-all ${
                   isSelected
                     ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-extrabold shadow-lg shadow-emerald-500/20 scale-105 z-10'
                     : isToday
@@ -148,15 +148,15 @@ export default function CalendarPage() {
                     : 'bg-slate-950/80 text-slate-300 border-slate-800 hover:border-slate-700'
                 }`}
               >
-                <span className="text-xs sm:text-sm">{dayNum}</span>
+                <span className="text-[10px] sm:text-xs leading-none mt-0.5 sm:mt-1">{dayNum}</span>
 
                 {/* Status Dot Markers */}
                 <div className="flex items-center gap-0.5 mb-0.5">
                   {hasTaken && (
-                    <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-slate-950' : 'bg-emerald-400'}`} />
+                    <span className={`w-1 sm:w-1.5 h-1 sm:h-1.5 rounded-full ${isSelected ? 'bg-slate-950' : 'bg-emerald-400'}`} />
                   )}
                   {hasSkipped && (
-                    <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-rose-950' : 'bg-rose-400'}`} />
+                    <span className={`w-1 sm:w-1.5 h-1 sm:h-1.5 rounded-full ${isSelected ? 'bg-rose-950' : 'bg-rose-400'}`} />
                   )}
                 </div>
               </button>

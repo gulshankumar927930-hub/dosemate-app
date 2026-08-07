@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Medicine Calendar - DoseMate</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#5b4139",
+                        "on-tertiary-fixed": "#131d21",
+                        "tertiary-container": "#8a9599",
+                        "on-secondary-container": "#5d6466",
+                        "on-surface": "#191c1d",
+                        "surface-container": "#eceeef",
+                        "inverse-primary": "#ffb59f",
+                        "surface-variant": "#e1e3e4",
+                        "on-background": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "background": "#f8fafb",
+                        "surface-tint": "#af3100",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#161d1f",
+                        "surface-bright": "#f8fafb",
+                        "secondary-fixed": "#dde4e6",
+                        "on-tertiary-container": "#232e31",
+                        "on-secondary-fixed-variant": "#41484a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#e4beb4",
+                        "surface-container-high": "#e6e8e9",
+                        "primary": "#af3100",
+                        "outline": "#8f7067",
+                        "inverse-on-surface": "#eff1f2",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-container": "#561400",
+                        "tertiary-fixed": "#d9e4e9",
+                        "surface-container-low": "#f2f4f5",
+                        "secondary": "#586062",
+                        "surface-dim": "#d8dadb",
+                        "primary-fixed": "#ffdbd1",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#dae1e3",
+                        "on-tertiary-fixed-variant": "#3e484c",
+                        "primary-fixed-dim": "#ffb59f",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#bdc8cd",
+                        "on-primary-fixed-variant": "#852300",
+                        "primary-container": "#ff5c26",
+                        "surface": "#f8fafb",
+                        "tertiary": "#556064",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#3a0a00",
+                        "secondary-fixed-dim": "#c1c8ca"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "8px",
+                        "xl": "64px",
+                        "lg": "40px",
+                        "xs": "4px",
+                        "margin-mobile": "20px",
+                        "md": "24px",
+                        "margin-desktop": "auto",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "label-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1120; /* Deep navy from reference */
+            color: #ffffff;
+            font-family: 'Manrope', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Abstract ambient glows */
+        .ambient-glow-1 {
+            position: absolute;
+            top: 10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(255, 92, 38, 0.4) 0%, rgba(255, 92, 38, 0) 70%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: pulse 8s infinite alternate;
+        }
+
+        .ambient-glow-2 {
+            position: absolute;
+            bottom: -10%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(175, 49, 0, 0.3) 0%, rgba(175, 49, 0, 0) 70%);
+            filter: blur(100px);
+            z-index: -1;
+            animation: pulse 12s infinite alternate-reverse;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Deep Glassmorphism Card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Nav overrides for dark mode style */
+        .glass-nav-top {
+            background: rgba(11, 17, 32, 0.8) !important;
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .glass-nav-bottom {
+            background: rgba(15, 23, 42, 0.8) !important;
+            backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5) !important;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 92, 38, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased">
+<!-- Ambient Background Elements -->
+<div class="ambient-glow-1"></div>
+<div class="ambient-glow-2"></div>
+<!-- TopAppBar -->
+<header class="glass-nav-top docked full-width top-0 flex justify-between items-center w-full px-margin-mobile h-16 fixed z-50">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A macro shot of an abstract glowing orange sphere surrounded by dark space, creating a modern avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdyUuga4exTp53-crOpRuA4d2UlKrwfUACXq7kCW7PgnmwO4JmUpZosx5jHn7NUqOSKHk8y9WDyEjP8z-SLawmPoZ83QAEHFOEEtQ4JUzE74ws_gMKLCiL8TiwtRIH4jgTZcI9WrN1mhnOC9xZSmoB_jQwwT3vIE_IvW6enZFEG-q8XCOXNgmgWnSfMFAvQXm2N0VpBd_VevC6mAWcKWIkR-AO5PRgW-zVO_124HwgmbJJEbm98Y4"/>
+</div>
+<h1 class="text-headline-md-mobile font-headline-md font-bold text-white text-glow">DoseMate</h1>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-32 px-margin-mobile max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-md flex justify-between items-end">
+<div>
+<p class="text-body-md font-body-md text-white/60 mb-1">Schedule</p>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-white">October 2023</h2>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white/80">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white/80">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- Calendar Widget (Spans 8 cols on desktop) -->
+<div class="md:col-span-8 glass-card rounded-[24px] p-md">
+<div class="grid grid-cols-7 gap-2 mb-4 text-center">
+<div class="text-label-md font-label-md text-white/50">SUN</div>
+<div class="text-label-md font-label-md text-white/50">MON</div>
+<div class="text-label-md font-label-md text-white/50">TUE</div>
+<div class="text-label-md font-label-md text-white/50">WED</div>
+<div class="text-label-md font-label-md text-white/50">THU</div>
+<div class="text-label-md font-label-md text-white/50">FRI</div>
+<div class="text-label-md font-label-md text-white/50">SAT</div>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center text-body-md font-body-md">
+<!-- Week 1 -->
+<div class="aspect-square flex items-center justify-center text-white/30">1</div>
+<div class="aspect-square flex items-center justify-center text-white/30">2</div>
+<div class="aspect-square flex items-center justify-center text-white/30">3</div>
+<div class="aspect-square flex items-center justify-center text-white/30">4</div>
+<div class="aspect-square flex items-center justify-center text-white/30">5</div>
+<div class="aspect-square flex items-center justify-center text-white/30">6</div>
+<div class="aspect-square flex items-center justify-center text-white/30">7</div>
+<!-- Week 2 -->
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">8
+                        <div class="w-1 h-1 bg-white/50 rounded-full mt-1"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">9
+                        <div class="w-1 h-1 bg-primary-container rounded-full mt-1 shadow-[0_0_8px_rgba(255,92,38,0.8)]"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">10
+                        <div class="flex gap-0.5 mt-1">
+<div class="w-1 h-1 bg-primary-container rounded-full shadow-[0_0_8px_rgba(255,92,38,0.8)]"></div>
+<div class="w-1 h-1 bg-white/50 rounded-full"></div>
+</div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">11</div>
+<!-- Today -->
+<div class="aspect-square flex flex-col items-center justify-center text-white bg-primary-container/20 border border-primary-container/50 rounded-full relative shadow-[0_0_15px_rgba(255,92,38,0.3)]">
+<span class="font-bold text-glow">12</span>
+<div class="flex gap-0.5 mt-1 absolute bottom-2">
+<div class="w-1 h-1 bg-primary-container rounded-full shadow-[0_0_8px_rgba(255,92,38,1)]"></div>
+<div class="w-1 h-1 bg-primary-container rounded-full shadow-[0_0_8px_rgba(255,92,38,1)]"></div>
+</div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">13</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">14</div>
+<!-- Week 3 -->
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">15</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">16
+                        <div class="w-1 h-1 bg-white/50 rounded-full mt-1"></div>
+</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">17</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">18</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">19</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">20</div>
+<div class="aspect-square flex flex-col items-center justify-center text-white relative">21</div>
+</div>
+</div>
+<!-- Today's Schedule (Spans 4 cols on desktop) -->
+<div class="md:col-span-4 flex flex-col gap-sm">
+<h3 class="text-headline-md font-headline-md text-white mb-2">Today's Doses</h3>
+<!-- Schedule Card 1 -->
+<div class="glass-card rounded-[20px] p-4 flex items-center gap-4 border-l-4 border-l-primary-container">
+<div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">medication</span>
+</div>
+<div class="flex-grow">
+<h4 class="text-body-lg font-body-lg text-white font-semibold">Lisinopril</h4>
+<p class="text-label-md font-label-md text-white/60">10mg • 1 Pill</p>
+</div>
+<div class="text-right">
+<p class="text-body-md font-body-md text-white">08:00 AM</p>
+<span class="inline-block px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-white/80 mt-1 border border-white/5">Taken</span>
+</div>
+</div>
+<!-- Schedule Card 2 (Active) -->
+<div class="glass-card rounded-[20px] p-4 flex items-center gap-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container/10"></div>
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container shadow-[0_0_10px_rgba(255,92,38,0.8)]"></div>
+<div class="w-12 h-12 rounded-full bg-primary-container/20 border border-primary-container/30 flex items-center justify-center shrink-0 relative z-10">
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">vaccines</span>
+</div>
+<div class="flex-grow relative z-10">
+<h4 class="text-body-lg font-body-lg text-white font-semibold text-glow">Atorvastatin</h4>
+<p class="text-label-md font-label-md text-primary-fixed-dim">20mg • 1 Pill</p>
+</div>
+<div class="text-right relative z-10">
+<p class="text-body-md font-body-md text-white font-bold">14:00 PM</p>
+<button class="mt-1 px-3 py-1 rounded-full bg-primary-container text-white text-label-md font-label-md shadow-[0_4px_10px_rgba(255,92,38,0.4)] hover:bg-[#ff7a45] transition-colors">Log Dose</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="glass-nav-bottom fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-safe z-50 rounded-t-xl hidden md:hidden block">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-white/60 px-4 py-1.5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="text-[10px] mt-1 font-semibold">Home</span>
+</a>
+<!-- Meds -->
+<a class="flex flex-col items-center justify-center text-white/60 px-4 py-1.5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">medication</span>
+<span class="text-[10px] mt-1 font-semibold">Meds</span>
+</a>
+<!-- Calendar (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container/20 border border-primary-container/30 text-white rounded-full px-4 py-1.5 transition-all duration-300 shadow-[0_0_15px_rgba(255,92,38,0.2)]" href="#">
+<span class="material-symbols-outlined text-glow" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="text-[10px] mt-1 font-bold">Calendar</span>
+</a>
+<!-- Reports -->
+<a class="flex flex-col items-center justify-center text-white/60 px-4 py-1.5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">assessment</span>
+<span class="text-[10px] mt-1 font-semibold">Reports</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-white/60 px-4 py-1.5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="text-[10px] mt-1 font-semibold">Settings</span>
+</a>
+</nav>
+<!-- Desktop Nav (Hidden on mobile) -->
+<nav class="hidden md:flex fixed top-0 right-0 h-16 items-center pr-margin-mobile z-50 gap-6">
+<a class="text-label-lg font-label-lg text-white/60 hover:text-white transition-colors" href="#">Home</a>
+<a class="text-label-lg font-label-lg text-white/60 hover:text-white transition-colors" href="#">Meds</a>
+<a class="text-label-lg font-label-lg text-white font-bold border-b-2 border-primary-container pb-1 text-glow" href="#">Calendar</a>
+<a class="text-label-lg font-label-lg text-white/60 hover:text-white transition-colors" href="#">Reports</a>
+</nav>
+</body></html>

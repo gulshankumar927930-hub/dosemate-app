@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - Deep Glassmorphism</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#5b4139",
+                        "on-tertiary-fixed": "#131d21",
+                        "tertiary-container": "#8a9599",
+                        "on-secondary-container": "#5d6466",
+                        "on-surface": "#191c1d",
+                        "surface-container": "#eceeef",
+                        "inverse-primary": "#ffb59f",
+                        "surface-variant": "#e1e3e4",
+                        "on-background": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "background": "#f8fafb",
+                        "surface-tint": "#af3100",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#161d1f",
+                        "surface-bright": "#f8fafb",
+                        "secondary-fixed": "#dde4e6",
+                        "on-tertiary-container": "#232e31",
+                        "on-secondary-fixed-variant": "#41484a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#e4beb4",
+                        "surface-container-high": "#e6e8e9",
+                        "primary": "#af3100",
+                        "outline": "#8f7067",
+                        "inverse-on-surface": "#eff1f2",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-container": "#561400",
+                        "tertiary-fixed": "#d9e4e9",
+                        "surface-container-low": "#f2f4f5",
+                        "secondary": "#586062",
+                        "surface-dim": "#d8dadb",
+                        "primary-fixed": "#ffdbd1",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#dae1e3",
+                        "on-tertiary-fixed-variant": "#3e484c",
+                        "primary-fixed-dim": "#ffb59f",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#bdc8cd",
+                        "on-primary-fixed-variant": "#852300",
+                        "primary-container": "#ff5c26",
+                        "surface": "#f8fafb",
+                        "tertiary": "#556064",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#3a0a00",
+                        "secondary-fixed-dim": "#c1c8ca",
+                        
+                        // Overrides for Deep Glassmorphism based on prompt
+                        "deep-navy": "#091223",
+                        "glass-panel": "rgba(255, 255, 255, 0.05)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "vibrant-orange": "#FF4D00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.25rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "8px",
+                        "xl": "64px",
+                        "lg": "40px",
+                        "xs": "4px",
+                        "margin-mobile": "20px",
+                        "md": "24px",
+                        "margin-desktop": "auto",
+                        "sm": "12px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Manrope", "sans-serif"],
+                        "headline-lg": ["Manrope", "sans-serif"],
+                        "headline-md": ["Manrope", "sans-serif"],
+                        "body-md": ["Manrope", "sans-serif"],
+                        "headline-lg-mobile": ["Manrope", "sans-serif"],
+                        "body-lg": ["Manrope", "sans-serif"],
+                        "label-lg": ["Manrope", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #091223; /* deep-navy fallback */
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow Behind Cards */
+        .ambient-glow::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 77, 0, 0.15) 0%, rgba(9, 18, 35, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .ambient-glow::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 181, 159, 0.1) 0%, rgba(9, 18, 35, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card-hover:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #FF4D00;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #FF4D00;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md bg-deep-navy min-h-screen ambient-glow pb-24">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 bg-transparent flex justify-between items-center w-full px-margin-mobile h-16 sticky z-40 backdrop-blur-md border-b border-glass-border">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-glass-border">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A close up portrait of an elderly person smiling gently, warm lighting, high quality, modern healthcare context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaIgvHlsx-RROVFMD-iNMlJtpQTxnOwRxhJLz7JsqgSckmymSH2Ia7HTlgkwdEd8gBsc7zHENnMZkISSHgfRl3VA_RzeCcn7HcsJf629xUTMf-eHuSZlsTSHvJOvkD_V6aWw1xvQ-pd5CEzYFYFVRQJ5vbJ6at2XkBwKuS9CfMio-_DY1o_E-Zv64HN0AMnp2ncfOQOpch6rUezeApOxYzNS-8Z0iwUwezGOeWUFQ81O7Xk9wIqnI"/>
+</div>
+<span class="text-headline-md-mobile font-headline-md font-bold text-white tracking-tight">DoseMate</span>
+</div>
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white hover:bg-glass-panel transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<main class="px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto pt-md flex flex-col gap-md relative z-10">
+<div class="mb-sm">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-white mb-xs">Settings</h1>
+<p class="text-tertiary-fixed-dim text-body-md font-body-md">Manage your account and preferences.</p>
+</div>
+<!-- Account Section -->
+<section class="glass-card rounded-2xl p-md flex flex-col gap-sm">
+<h2 class="text-label-lg font-label-lg text-vibrant-orange uppercase tracking-wider mb-xs">Account</h2>
+<div class="flex items-center justify-between glass-card-hover p-sm rounded-xl cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-glass-panel flex items-center justify-center text-vibrant-orange">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="text-white font-bold text-body-lg">Personal Information</p>
+<p class="text-tertiary-fixed-dim text-label-md">Update your name, email, and contact info</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim">chevron_right</span>
+</div>
+<div class="w-full h-px bg-glass-border my-xs"></div>
+<div class="flex items-center justify-between glass-card-hover p-sm rounded-xl cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-glass-panel flex items-center justify-center text-vibrant-orange">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<p class="text-white font-bold text-body-lg">Security &amp; Privacy</p>
+<p class="text-tertiary-fixed-dim text-label-md">Password, 2FA, data sharing</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim">chevron_right</span>
+</div>
+</section>
+<!-- Preferences Section -->
+<section class="glass-card rounded-2xl p-md flex flex-col gap-sm">
+<h2 class="text-label-lg font-label-lg text-vibrant-orange uppercase tracking-wider mb-xs">Preferences</h2>
+<div class="flex items-center justify-between p-sm rounded-xl">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-glass-panel flex items-center justify-center text-vibrant-orange">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div>
+<p class="text-white font-bold text-body-lg">Push Notifications</p>
+<p class="text-tertiary-fixed-dim text-label-md">Dose reminders and alerts</p>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-300 ease-in-out" id="toggle-notifications" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-glass-border cursor-pointer transition-colors duration-300 ease-in-out" for="toggle-notifications"></label>
+</div>
+</div>
+<div class="w-full h-px bg-glass-border my-xs"></div>
+<div class="flex items-center justify-between p-sm rounded-xl">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-glass-panel flex items-center justify-center text-vibrant-orange">
+<span class="material-symbols-outlined">volume_up</span>
+</div>
+<div>
+<p class="text-white font-bold text-body-lg">Sound Effects</p>
+<p class="text-tertiary-fixed-dim text-label-md">App interaction sounds</p>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-300 ease-in-out" id="toggle-sound" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-glass-border cursor-pointer transition-colors duration-300 ease-in-out" for="toggle-sound"></label>
+</div>
+</div>
+<div class="w-full h-px bg-glass-border my-xs"></div>
+<div class="flex items-center justify-between glass-card-hover p-sm rounded-xl cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-glass-panel flex items-center justify-center text-vibrant-orange">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div>
+<p class="text-white font-bold text-body-lg">Language</p>
+<p class="text-tertiary-fixed-dim text-label-md">English (US)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim">chevron_right</span>
+</div>
+</section>
+<!-- Support Section -->
+<section class="glass-card rounded-2xl p-md flex flex-col gap-sm mb-lg">
+<h2 class="text-label-lg font-label-lg text-vibrant-orange uppercase tracking-wider mb-xs">Support</h2>
+<div class="flex items-center justify-between glass-card-hover p-sm rounded-xl cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-glass-panel flex items-center justify-center text-white">
+<span class="material-symbols-outlined">help</span>
+</div>
+<div>
+<p class="text-white font-bold text-body-lg">Help Center</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between glass-card-hover p-sm rounded-xl cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-glass-panel flex items-center justify-center text-error-container">
+<span class="material-symbols-outlined text-error-container">logout</span>
+</div>
+<div>
+<p class="text-error-container font-bold text-body-lg">Log Out</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-safe bg-deep-navy/80 backdrop-blur-xl border-t border-glass-border z-50 md:hidden">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-white/50 px-4 py-1.5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md font-label-md mt-1">Home</span>
+</a>
+<!-- Meds (Inactive) -->
+<a class="flex flex-col items-center justify-center text-white/50 px-4 py-1.5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">medication</span>
+<span class="text-label-md font-label-md mt-1">Meds</span>
+</a>
+<!-- Calendar (Inactive) -->
+<a class="flex flex-col items-center justify-center text-white/50 px-4 py-1.5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-label-md font-label-md mt-1">Calendar</span>
+</a>
+<!-- Reports (Inactive) -->
+<a class="flex flex-col items-center justify-center text-white/50 px-4 py-1.5 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-label-md font-label-md mt-1">Reports</span>
+</a>
+<!-- Settings (Active) -->
+<a class="flex flex-col items-center justify-center bg-vibrant-orange/20 text-vibrant-orange border border-vibrant-orange/30 rounded-full px-4 py-1.5 transition-all duration-300 scale-95 shadow-[0_0_15px_rgba(255,77,0,0.3)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-label-md font-label-md mt-1">Settings</span>
+</a>
+</nav>
+<script>
+        // Simple toggle logic for visual feedback
+        const toggles = document.querySelectorAll('.toggle-checkbox');
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                if(this.checked) {
+                    this.nextElementSibling.style.backgroundColor = '#FF4D00';
+                } else {
+                    this.nextElementSibling.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                }
+            });
+            // Initialize state
+            if(toggle.checked) {
+                 toggle.nextElementSibling.style.backgroundColor = '#FF4D00';
+            } else {
+                 toggle.nextElementSibling.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+            }
+        });
+    </script>
+</body></html>

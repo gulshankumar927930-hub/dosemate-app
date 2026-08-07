@@ -3,6 +3,7 @@ name: Android Build
 on:
   push:
     branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -15,45 +16,32 @@ jobs:
     - name: Setup Node.js Environment
       uses: actions/setup-node@v4
       with:
-        node-version: 22
+        node-version: 20
+        cache: 'npm'
 
     - name: Setup Java 17 for Android
       uses: actions/setup-java@v4
       with:
-        distribution: 'zulu'
+        distribution: 'temurin'
         java-version: '17'
 
-    - name: Setup pnpm Package Manager
-      uses: pnpm/action-setup@v3
-      with:
-        version: 9
+    - name: Install Dependencies
+      run: npm install
 
-    - name: Install Project Dependencies
-      run: pnpm install --no-frozen-lockfile
+    - name: Build Next.js Static Export
+      run: npm run build
 
-    - name: Build and Force Static Export
+    - name: Sync Capacitor Android
+      run: npx cap sync android
+
+    - name: Build Debug APK with Gradle
       run: |
-        cd apps/web
-        pnpm build
-        npx next export || npx next build
-        mkdir -p out
-        if [ -d ".next/standalone" ]; then cp -r .next/standalone/* ./out/ 2>/dev/null || true; fi
-        if [ -d "public" ]; then cp -r public/* ./out/ 2>/dev/null || true; fi
-        touch out/index.html
-
-    - name: Sync Web Assets with Capacitor
-      run: |
-        cd apps/web
-        npx cap sync android --web-dir=out
-
-    - name: Build Free Android Debug APK
-      run: |
-        cd apps/web/android
+        cd android
         chmod +x gradlew
         ./gradlew assembleDebug
 
-    - name: Upload Generated APK Link
+    - name: Upload Debug APK Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: DoseMate-APK
-        path: apps/web/android/app/build/outputs/apk/debug/app-debug.apk
+        name: DoseMate-Debug-APK
+        path: android/app/build/outputs/apk/debug/app-debug.apk

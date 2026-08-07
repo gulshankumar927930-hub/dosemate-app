@@ -131,52 +131,52 @@ export const NotificationSimulator: React.FC = () => {
   if (!activeToast) return null;
 
   return (
-    <div className="fixed top-16 left-4 right-4 z-50 max-w-lg mx-auto animate-bounce-in">
-      <div className="bg-slate-900/95 border-2 border-emerald-500/50 rounded-2xl p-4 shadow-2xl shadow-emerald-500/20 backdrop-blur-xl">
-        <div className="flex items-start gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30">
-            <BellRing className="w-6 h-6 animate-pulse" />
+    <div className="fixed top-14 sm:top-16 left-2.5 right-2.5 z-50 mx-auto animate-bounce-in" style={{ maxWidth: 'min(512px, calc(100vw - 1.25rem))' }}>
+      <div className="bg-slate-900/95 border-2 border-emerald-500/50 rounded-2xl p-3 sm:p-4 shadow-2xl shadow-emerald-500/20 backdrop-blur-xl overflow-hidden">
+        <div className="flex items-start gap-2.5 sm:gap-3">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30">
+            <BellRing className="w-5 h-5 sm:w-6 sm:h-6 animate-pulse" />
           </div>
 
-          <div className="flex-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-widest text-emerald-400 font-bold flex items-center gap-1">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center justify-between gap-1">
+              <span className="text-[10px] sm:text-xs uppercase tracking-widest text-emerald-400 font-bold flex items-center gap-1 truncate">
                 Dose Reminder
               </span>
-              <span className="text-xs text-slate-400 font-medium">Scheduled: {activeToast.scheduledTime.split(' ')[1] || 'Now'}</span>
+              <span className="text-[10px] sm:text-xs text-slate-400 font-medium shrink-0">Scheduled: {activeToast.scheduledTime.split(' ')[1] || 'Now'}</span>
             </div>
 
-            <h3 className="text-lg font-bold text-white mt-0.5">{activeToast.medicineName}</h3>
-            <p className="text-sm text-slate-300 font-medium">Dosage: {activeToast.dosage}</p>
+            <h3 className="text-base sm:text-lg font-bold text-white mt-0.5 truncate">{activeToast.medicineName}</h3>
+            <p className="text-xs sm:text-sm text-slate-300 font-medium">Dosage: {activeToast.dosage}</p>
             {activeMedicine?.notes && (
-              <p className="text-xs text-slate-400 italic mt-1 bg-slate-800/60 px-2 py-1 rounded-md">
+              <p className="text-[11px] sm:text-xs text-slate-400 italic mt-1 bg-slate-800/60 px-2 py-1 rounded-md line-clamp-2">
                 "{activeMedicine.notes}"
               </p>
             )}
 
             {/* Smart Action Buttons */}
-            <div className="grid grid-cols-3 gap-2 mt-4">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mt-3 sm:mt-4">
               <button
                 onClick={handleTaken}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 font-bold rounded-xl text-xs sm:text-sm shadow-lg shadow-emerald-500/30 transition-all"
+                className="flex items-center justify-center gap-1 py-2 px-1.5 sm:px-3 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 font-bold rounded-xl text-[11px] sm:text-sm shadow-lg shadow-emerald-500/30 transition-all"
               >
-                <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
                 Taken
               </button>
 
               <button
                 onClick={handleSnooze}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-amber-300 border border-amber-500/40 font-bold rounded-xl text-xs sm:text-sm transition-all"
+                className="flex items-center justify-center gap-1 py-2 px-1.5 sm:px-3 bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-amber-300 border border-amber-500/40 font-bold rounded-xl text-[11px] sm:text-sm transition-all"
               >
-                <Clock className="w-4 h-4" />
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 Snooze
               </button>
 
               <button
                 onClick={handleSkip}
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 bg-rose-500/20 hover:bg-rose-500/30 active:scale-95 text-rose-300 border border-rose-500/40 font-bold rounded-xl text-xs sm:text-sm transition-all"
+                className="flex items-center justify-center gap-1 py-2 px-1.5 sm:px-3 bg-rose-500/20 hover:bg-rose-500/30 active:scale-95 text-rose-300 border border-rose-500/40 font-bold rounded-xl text-[11px] sm:text-sm transition-all"
               >
-                <XCircle className="w-4 h-4" />
+                <XCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 Skip
               </button>
             </div>

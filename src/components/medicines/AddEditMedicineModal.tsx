@@ -156,8 +156,8 @@ export const AddEditMedicineModal: React.FC<Props> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden my-8">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+      <div className="bg-slate-900 border border-slate-800 rounded-t-3xl sm:rounded-3xl w-full sm:max-w-lg shadow-2xl overflow-hidden flex flex-col" style={{ maxHeight: '92dvh' }}>
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
           <div className="flex items-center gap-2.5">
@@ -177,7 +177,7 @@ export const AddEditMedicineModal: React.FC<Props> = ({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
           {/* Medicine Name & Brand */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -208,7 +208,7 @@ export const AddEditMedicineModal: React.FC<Props> = ({
           </div>
 
           {/* Type & Strength & Dosage */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             <div>
               <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
                 Type
@@ -217,6 +217,7 @@ export const AddEditMedicineModal: React.FC<Props> = ({
                 value={type}
                 onChange={(e) => setType(e.target.value as MedicineType)}
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500"
+                style={{ minHeight: 'unset' }}
               >
                 {MED_TYPES.map((t) => (
                   <option key={t} value={t}>{t}</option>
@@ -235,7 +236,7 @@ export const AddEditMedicineModal: React.FC<Props> = ({
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
                 Dose Amount
               </label>

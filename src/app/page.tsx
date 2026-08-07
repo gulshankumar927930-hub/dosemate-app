@@ -135,9 +135,9 @@ export default function HomePage() {
   return (
     <div className="space-y-5">
       {/* Welcome Banner */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight truncate">
             Hello, {activeProfile ? activeProfile.name : 'Everyone'} 👋
           </h2>
           <p className="text-xs sm:text-sm text-slate-400">
@@ -146,9 +146,11 @@ export default function HomePage() {
         </div>
         <button
           onClick={() => setIsAddModalOpen(true)}
-          className="flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-2xl text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all"
+          className="flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-2xl text-xs sm:text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition-all shrink-0"
         >
-          <Plus className="w-4 h-4 stroke-[3]" /> Add Medicine
+          <Plus className="w-4 h-4 stroke-[3]" />
+          <span className="hidden min-[360px]:inline">Add Medicine</span>
+          <span className="min-[360px]:hidden">Add</span>
         </button>
       </div>
 
@@ -299,7 +301,7 @@ export default function HomePage() {
               return (
                 <div
                   key={idx}
-                  className={`flex items-center justify-between p-3.5 rounded-2xl border transition-all ${
+                  className={`flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl border transition-all ${
                     isTaken
                       ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
                       : isSkipped
@@ -307,8 +309,8 @@ export default function HomePage() {
                       : 'bg-slate-950 border-slate-800 text-slate-200'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-black text-sm shrink-0 border ${
+                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-black text-[11px] shrink-0 border ${
                       isTaken 
                         ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' 
                         : 'bg-slate-900 text-cyan-400 border-slate-800'
@@ -316,9 +318,9 @@ export default function HomePage() {
                       {item.scheduleTime}
                     </div>
 
-                    <div>
-                      <h4 className="font-bold text-sm text-white flex items-center gap-2">
-                        {item.medicine.name}
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-sm text-white flex items-center gap-2 flex-wrap">
+                        <span className="truncate">{item.medicine.name}</span>
                         {item.medicine.brand && (
                           <span className="text-[10px] text-slate-400 font-normal">({item.medicine.brand})</span>
                         )}
@@ -335,7 +337,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0 ml-auto">
                     {isTaken ? (
                       <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 font-bold text-xs rounded-xl flex items-center gap-1 border border-emerald-500/30">
                         <CheckCircle2 className="w-4 h-4" /> Taken
@@ -349,12 +351,15 @@ export default function HomePage() {
                         <button
                           onClick={() => handleQuickMarkTaken(item)}
                           className="px-3 py-2 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-slate-950 font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-1"
+                          style={{ minHeight: 'unset', minWidth: 'unset' }}
                         >
-                          <CheckCircle2 className="w-4 h-4 stroke-[2.5]" /> Taken
+                          <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
+                          <span className="hidden min-[380px]:inline">Taken</span>
                         </button>
                         <button
                           onClick={() => handleQuickSkip(item)}
                           className="px-2.5 py-2 bg-slate-900 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-slate-800 rounded-xl text-xs transition-all"
+                          style={{ minHeight: 'unset', minWidth: 'unset' }}
                         >
                           Skip
                         </button>
